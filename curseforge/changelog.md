@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-10-07)
+
+- The potted tree's leaves share one hitbox box instead of one box per leaf (465 boxes down to 7), so it costs less to collide with and to aim at. The pot and trunk keep their own boxes. Potted trees already placed get the new hitbox too.
+
 ## 1.0.0 (2026-10-03)
 
 First version, for Minecraft 1.20.1 and Forge 47, made from MDM 26.9. It replaces MDM and keeps its mod id and block ids.

@@ -1,6 +1,7 @@
 """Generates the furniture data the mod reads, from MDM's models and tools/furniture_spec.json.
 
-For every block, a hitbox for each block state, made from the model's own boxes. Furniture larger than one
+For every block, a hitbox for each block state, made from the model's own boxes; the spec's merge_hitbox
+names textures whose elements (a plant's leaves) share one box. Furniture larger than one
 block is split into one block per space it fills: each part gets its own slice of the model and its own
 hitbox, and the original model stays as part=whole, the default for blocks placed before the split.
 
@@ -385,6 +386,30 @@ def hitbox(elements, lo=0, hi=16):
     return [list(b) for b in kept]
 
 
+def merged(elements, textures, names):
+    """The elements, with those drawn only with the named textures (a plant's leaves) replaced by one element
+    covering all of them, so the hitbox has one box there instead of one per element."""
+    if not names:
+        return elements
+
+    def texture(face):
+        t = face.get("texture", "")
+        for _ in range(len(textures)):
+            if not t.startswith("#"):
+                break
+            t = textures.get(t[1:], "")
+        return t
+
+    group = [el for el in elements if el.get("faces") and all(texture(f) in names for f in el["faces"].values())]
+    if not group:
+        return elements
+    ends = [extent(el) for el in group]
+    lo = [min(f[a] for f, _ in ends) for a in range(3)]
+    hi = [max(t[a] for _, t in ends) for a in range(3)]
+    inside = {id(el) for el in group}
+    return [el for el in elements if id(el) not in inside] + [{"from": lo, "to": hi}]
+
+
 def filled(boxes):
     """How much of one block space the boxes fill, from 0 to 1."""
     g = np.zeros((16, 16, 16), dtype=bool)
@@ -455,6 +480,7 @@ def build(bid, spec, report):
         rewrite = True
 
     elements, textures, extra = model_chain(first(next(iter(base.values())))["model"])
+    merge = set(spec["merge_hitbox"].get(bid, []))
     data = {"variants": {}}
     part_cells = {(0, 0, 0)}
     if oversized(elements):
@@ -464,9 +490,9 @@ def build(bid, spec, report):
     if not split:
         for key, val in base.items():
             v = first(val)
-            els = model_chain(v["model"])[0]
-            data["variants"][key] = {"shape": [rot_box(b, v.get("x", 0), v.get("y", 0)) for b in hitbox(els)]}
-        part_fill = {"": filled(hitbox(elements))}
+            els, tex = model_chain(v["model"])[:2]
+            data["variants"][key] = {"shape": [rot_box(b, v.get("x", 0), v.get("y", 0)) for b in hitbox(merged(els, tex, merge))]}
+        part_fill = {"": filled(hitbox(merged(elements, textures, merge)))}
         if rewrite or base != load(bs_path)["variants"]:
             write(bs_path, {"variants": base})
     else:
@@ -490,8 +516,8 @@ def build(bid, spec, report):
             write(os.path.join(ASSETS, "mdm", "models", "block", "split", bid, pname + ".json"),
                   dict({"textures": textures, "elements": clipped}, **extra))
         new_bs = {"variants": {}}
-        whole_boxes = hitbox(elements, -16, 32)
-        part_boxes = {p: hitbox(clipped) for p, (cell, clipped) in parts.items()}
+        whole_boxes = hitbox(merged(elements, textures, merge), -16, 32)
+        part_boxes = {p: hitbox(merged(clipped, textures, merge)) for p, (cell, clipped) in parts.items()}
         for key, val in base.items():
             v = first(val)
             x, y = v.get("x", 0), v.get("y", 0)

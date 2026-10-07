@@ -195,5 +195,10 @@
       "left",
       "right"
     ]
+  },
+  "merge_hitbox": {
+    "potted_tree": [
+      "mdm:block/pottedtreevines3"
+    ]
   }
 }

@@ -3,7 +3,7 @@
 What Modern Furniture Fixed changes in MDM 26.9. MFF replaces MDM: it keeps MDM's mod id and every block id, so worlds and buildings made with MDM load with MFF.
 
 ## Every block
-- **Hitboxes follow the model.** Each block state's hitbox is made from the model's own boxes, leaving out small details such as handles and feet, unless leaving them out would lose most of the object (a lantern made of thin glass, a lamp shade). Tilted parts get a staircase of boxes that follows the diagonal. Before, many hitboxes were full cubes or a single box, and some sat beside the model.
+- **Hitboxes follow the model.** Each block state's hitbox is made from the model's own boxes, leaving out small details such as handles and feet, unless leaving them out would lose most of the object (a lantern made of thin glass, a lamp shade). Tilted parts get a staircase of boxes that follows the diagonal. The potted tree's leaves (`mdm:potted_tree`) share one box instead of one per leaf. Before, many hitboxes were full cubes or a single box, and some sat beside the model.
 - **Mined faster with an axe or a pickaxe**, either one. Hands still work.
 
 ## Furniture larger than one block
