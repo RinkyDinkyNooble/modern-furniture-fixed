@@ -9,6 +9,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 displayURL="${mod_url}"
 logoFile="logo.png"
+logoBlur=false
 credits="MDM (Modern Decorations Mod) by opaleq, https://cookiecraftmods.com/"
 authors="${mod_authors}"
 description='''${mod_description}'''

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (2026-10-11)
+
+- Renamed to Modern Furniture Forked. The mod list shows the new name, a new icon and an updated description.
+- The licence notice now says MDM's code and assets are All Rights Reserved, and that the original author gave permission to release this fork.
+- No gameplay changes.
+
 ## 1.0.1 (2026-10-07)
 
 - The potted tree's leaves share one hitbox box instead of one box per leaf (465 boxes down to 7), so it costs less to collide with and to aim at. The pot and trunk keep their own boxes. Potted trees already placed get the new hitbox too.
