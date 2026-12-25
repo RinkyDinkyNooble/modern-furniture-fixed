@@ -5,5 +5,5 @@
     "particle": "mdm:block/entryway_carpet",
     "0": "mdm:block/entryway_carpet"
   },
-  "render_type": "translucent"
+  "render_type": "cutout"
 }

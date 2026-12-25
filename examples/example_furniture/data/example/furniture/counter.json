@@ -1,0 +1,13 @@
+{
+  "name": "Counter",
+  "joins": {
+    "kind": "row",
+    "ends": {
+      "left": "example:block/counter_left",
+      "right": "example:block/counter_right"
+    }
+  },
+  "materials": {
+    "example:block/brass": "gold"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "facing": false,
+  "sound": "glass",
+  "light": 15,
+  "hitbox": "box"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Spruce Cupboard",
+  "hitbox_limit": 4,
+  "storage": {
+    "rows": 4,
+    "title": "Cupboard",
+    "opens_from": ["front"],
+    "open_model": "example:block/cupboard_open",
+    "open_sound": "example:cupboard.open"
+  }
+}

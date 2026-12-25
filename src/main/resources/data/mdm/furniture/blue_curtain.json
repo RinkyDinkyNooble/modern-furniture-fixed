@@ -1,0 +1,14 @@
+{
+  "mounts": {
+    "floor": {
+      "fit": false
+    },
+    "wall": {
+      "fit": false
+    },
+    "ceiling": {
+      "fit": false
+    }
+  },
+  "sound": "white_wool"
+}

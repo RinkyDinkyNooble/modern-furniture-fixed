@@ -3,6 +3,6 @@ Modern Furniture Forked is a modified version of MDM (Modern Decorations Mod) 26
 release this fork. The statement is at the bottom of the description of the official mod
 (https://www.curseforge.com/minecraft/mc-mods/m-d-m).
 
-The files under src/main/java/com/cookiecraftmods and src/main/resources/assets/mdm come from MDM and
-were changed; FIXES.md lists the changes. Everything added by Modern Furniture Forked is released under the
-BSD Zero Clause License (LICENSE).
+The files under src/main/resources/assets/mdm come from MDM and were changed; FIXES.md lists the changes.
+Up to version 1.0.2 the mod also contained MDM's code, changed; since 1.1.0 its code is its own. Everything
+added by Modern Furniture Forked is released under the BSD Zero Clause License (LICENSE).

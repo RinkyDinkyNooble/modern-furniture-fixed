@@ -7,5 +7,5 @@
     "1": "mdm:block/seasoningrackframe",
     "2": "mdm:block/blade"
   },
-  "render_type": "translucent"
+  "render_type": "cutout"
 }

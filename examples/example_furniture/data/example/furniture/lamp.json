@@ -1,0 +1,10 @@
+{
+  "name": "Brass Lamp",
+  "mounts": ["floor", "wall", "ceiling"],
+  "sound": "lantern",
+  "light": 14,
+  "materials": {
+    "brass": "gold",
+    "bulb": "glow"
+  }
+}

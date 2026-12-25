@@ -1,0 +1,11 @@
+{
+  "cupboard.open": {
+    "sounds": [
+      {
+        "name": "minecraft:block.chest.open",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  }
+}

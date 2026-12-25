@@ -4,7 +4,7 @@
     "all": "mdm:block/curtain_blue",
     "particle": "mdm:block/curtain_blue",
     "0": "mdm:block/curtain_blue",
-    "1": "mdm:block/curtain_blue"
+    "1": "mdm:block/curtain_rack"
   },
   "render_type": "translucent"
 }

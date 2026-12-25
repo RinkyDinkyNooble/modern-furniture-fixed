@@ -1,0 +1,7 @@
+{
+  "mounts": ["ceiling"],
+  "facing": false,
+  "sound": "glass",
+  "light": 15,
+  "glowing": true
+}

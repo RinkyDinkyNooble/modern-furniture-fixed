@@ -6,5 +6,5 @@
     "0": "mdm:block/cactus_pot",
     "1": "mdm:block/cactusflower"
   },
-  "render_type": "translucent"
+  "render_type": "cutout"
 }

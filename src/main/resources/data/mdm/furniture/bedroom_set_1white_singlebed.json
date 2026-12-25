@@ -1,0 +1,7 @@
+{
+  "storage": {
+    "rows": 3,
+    "parts": ["front", "main"],
+    "opens_from": ["left", "right"]
+  }
+}

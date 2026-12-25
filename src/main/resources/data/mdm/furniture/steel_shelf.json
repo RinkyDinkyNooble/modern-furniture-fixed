@@ -1,0 +1,8 @@
+{
+  "sound": "iron_block",
+  "waterloggable": true,
+  "storage": {
+    "rows": 3,
+    "parts": ["main", "top"]
+  }
+}

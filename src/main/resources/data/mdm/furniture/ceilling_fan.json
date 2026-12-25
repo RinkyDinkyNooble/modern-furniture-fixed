@@ -1,0 +1,5 @@
+{
+  "mounts": ["ceiling"],
+  "sound": "iron_block",
+  "light": 15
+}

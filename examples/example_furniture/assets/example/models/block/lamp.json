@@ -1,0 +1,46 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "brass": "example:block/brass",
+    "bulb": "example:block/bulb",
+    "particle": "example:block/brass"
+  },
+  "elements": [
+    {
+      "from": [5, 5, 5],
+      "to": [11, 6, 11],
+      "faces": {
+        "north": { "texture": "#brass" },
+        "east": { "texture": "#brass" },
+        "south": { "texture": "#brass" },
+        "west": { "texture": "#brass" },
+        "up": { "texture": "#brass" },
+        "down": { "texture": "#brass" }
+      }
+    },
+    {
+      "from": [6, 6, 6],
+      "to": [10, 11, 10],
+      "faces": {
+        "north": { "texture": "#bulb" },
+        "east": { "texture": "#bulb" },
+        "south": { "texture": "#bulb" },
+        "west": { "texture": "#bulb" },
+        "up": { "texture": "#bulb" },
+        "down": { "texture": "#bulb" }
+      }
+    },
+    {
+      "from": [5, 11, 5],
+      "to": [11, 12, 11],
+      "faces": {
+        "north": { "texture": "#brass" },
+        "east": { "texture": "#brass" },
+        "south": { "texture": "#brass" },
+        "west": { "texture": "#brass" },
+        "up": { "texture": "#brass" },
+        "down": { "texture": "#brass" }
+      }
+    }
+  ]
+}

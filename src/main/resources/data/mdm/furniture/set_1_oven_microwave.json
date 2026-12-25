@@ -1,0 +1,7 @@
+{
+  "sound": "iron_block",
+  "storage": {
+    "rows": 3,
+    "parts": ["main", "top"]
+  }
+}

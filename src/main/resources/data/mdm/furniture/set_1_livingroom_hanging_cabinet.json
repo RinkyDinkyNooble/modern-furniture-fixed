@@ -1,0 +1,6 @@
+{
+  "mounts": ["wall"],
+  "storage": {
+    "rows": 3
+  }
+}

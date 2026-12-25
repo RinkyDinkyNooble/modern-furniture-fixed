@@ -1,0 +1,4 @@
+{
+  "mounts": ["wall"],
+  "hitbox": "box"
+}

@@ -35,11 +35,40 @@ minecraft {
     }
 }
 
+// Dev only: a mod that tests the furniture on a server (tools/servertest.py), in a jar of its own.
+sourceSets {
+    verify {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 }
 
+// The furniture's hitboxes, parts, models and data files are made from its models and data/mdm/furniture/.
+def compileFurniture = tasks.register('compileFurniture', JavaExec) {
+    def out = layout.buildDirectory.dir('generated/furniture')
+    def resources = file('src/main/resources')
+    inputs.dir(resources)
+    outputs.dir(out)
+    classpath = files(tasks.named('compileJava')) + configurations.compileClasspath.filter { it.name.startsWith('gson') }
+    mainClass = 'com.rinkynooble.modernfurniturefixed.compile.BuildFurniture'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    doFirst { delete out }
+    args resources, out.get().asFile
+}
+
+sourceSets.main.resources {
+    exclude "data/${mod_id}/furniture", "assets/${mod_id}/models/block", "assets/${mod_id}/models/custom"
+}
+
 tasks.named('processResources', ProcessResources).configure {
+    from(compileFurniture)
+    from("src/main/resources/assets/${mod_id}/models") {
+        include 'block/**', 'custom/**', 'item/**'
+        into 'mff/models'
+    }
     var replaceProperties = [
             minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
             forge_version: forge_version, forge_version_range: forge_version_range,
@@ -70,6 +99,13 @@ tasks.named('jar', Jar).configure {
     }
     finalizedBy 'reobfJar'
 }
+
+tasks.register('verifyJar', Jar) {
+    archiveClassifier = 'verify'
+    destinationDirectory = layout.buildDirectory.dir('verify')
+    from sourceSets.verify.output
+}
+reobf.create('verifyJar')
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'

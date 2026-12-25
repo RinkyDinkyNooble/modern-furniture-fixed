@@ -1,0 +1,5 @@
+{
+  "mounts": ["ceiling"],
+  "sound": "glass",
+  "light": 15
+}

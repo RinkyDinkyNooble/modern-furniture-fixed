@@ -1,0 +1,5 @@
+{
+  "mounts": ["wall"],
+  "sound": "iron_block",
+  "hitbox": "box"
+}

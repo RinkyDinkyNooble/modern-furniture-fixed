@@ -1,0 +1,5 @@
+{
+  "mounts": ["wall"],
+  "sound": "glass",
+  "glowing": true
+}
