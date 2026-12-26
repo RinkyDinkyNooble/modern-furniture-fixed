@@ -1,1 +1,1 @@
-A forked version of MDM (Modern Decorations Mod): hitbox changes and storage that opens as a chest.
+A fork of MDM (Modern Decorations Mod) with hitboxes that fit, storage that opens as a chest, and furniture packs for your own pieces.

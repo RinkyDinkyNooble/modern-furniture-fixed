@@ -5,7 +5,7 @@ build/
 # Forge dev runs
 run/
 
-# Jars to build against go here (see README)
+# Older versions' jars, for tools/servertest.py --compare
 /libs
 
 # IDEs

@@ -1,39 +1,9 @@
-# Modern Furniture Forked \[MFF\] (Unofficial)
+<div style="background-color:#1d1611;border:1px solid #43342a;color:#f1ebe4"><p style="background-color:#8a4b1f;color:#f1ebe4;font-size:13px"><strong>00 // CREDIT</strong></p><p style="color:#f1ebe4"><a style="color:#f0b97d" href="https://www.curseforge.com/minecraft/mc-mods/m-d-m" rel="nofollow">MDM (Modern Decorations Mod)</a> is made by <strong>opaleq</strong>. This is an unofficial fork of MDM 26.9, released with opaleq's permission; the statement is at the bottom of <a style="color:#f0b97d" href="https://www.curseforge.com/minecraft/mc-mods/m-d-m" rel="nofollow">the official mod</a>'s description. MDM's models and textures are All Rights Reserved, and everything added here is 0BSD.</p></div>
 
-<span style="color:#F1C40F;">This mod is not maintained.</span>
+<p style="text-align:center"><img src="https://img.shields.io/badge/Forge-47%2B-8a4b1f?style=for-the-badge&amp;labelColor=1d1611" alt="Forge: 47+"> <img src="https://img.shields.io/badge/Install%20on-Client%20%2B%20Server-8a4b1f?style=for-the-badge&amp;labelColor=1d1611" alt="Install on: Client + Server"> <a href="https://github.com/RinkyDinkyNooble/modern-furniture-fixed" rel="nofollow"><img src="https://img.shields.io/badge/Source-GitHub-8a4b1f?style=for-the-badge&amp;labelColor=1d1611" alt="Source: GitHub"></a></p>
 
-**A replacement for [MDM](https://www.curseforge.com/minecraft/mc-mods/m-d-m): remove MDM, then add this mod.** Worlds made with MDM keep working. <span style="color:#E03E2D;">The original mod is maintained and recommended over this fork.</span>
+<div style="background-color:#1d1611;border:1px solid #43342a;color:#f1ebe4"><p style="background-color:#8a4b1f;color:#f1ebe4;font-size:13px"><strong>01 // BRIEFING</strong></p><p style="font-size:17px;color:#f1ebe4"><em>MDM's furniture, with hitboxes that fit.</em></p><p style="color:#f1ebe4">A replacement for MDM: <span style="color:#ff5a6a"><strong>remove MDM, then add this mod.</strong></span> Worlds made with MDM keep working, without its boots, shoe racks and electric guitars.</p></div>
 
-A forked version of MDM (Modern Decorations Mod) 26.9 by opaleq, for Minecraft 1.20.1 and Forge 47.
+<p style="text-align:center"><img src="https://raw.githubusercontent.com/RinkyDinkyNooble/modern-furniture-fixed/main/curseforge/images/hitboxes.png" alt="The hitbox of a plate: a whole block in MDM, the plate itself in Modern Furniture Forked" width="640"></p>
 
-*   **Hitboxes that follow the furniture**, for every block. No more full-cube couches or hitboxes beside the model.
-*   **Furniture larger than one block is split into one block per space it fills**, so it collides, lights and hides correctly instead of poking through walls. Placing it places every part, and breaking any part breaks the whole piece and drops one item.
-*   **Storage that opens as a vanilla chest**, so sorting buttons and inventory mods work. 108 pieces have storage, with a size you can set per block, a title that fits the screen, and barrel sounds when it opens and closes.
-*   **Repaired models**, such as the pouf that drew as a purple and black cube and desk cabinets whose doors faced the side.
-*   **Mines faster with an axe or a pickaxe.**
-*   The boots, shoe racks and electric guitars are removed.
-
-The full list, block by block, is in [FIXES.md](https://github.com/RinkyDinkyNooble/modern-furniture-fixed/blob/main/FIXES.md).
-
-![All the furniture](https://raw.githubusercontent.com/RinkyDinkyNooble/modern-furniture-fixed/main/curseforge/images/all_furniture.png)
-
-**Hitboxes in MDM:**
-
-![Hitboxes in MDM](https://raw.githubusercontent.com/RinkyDinkyNooble/modern-furniture-fixed/main/curseforge/images/Before-Hitbox.png)
-
-**Hitboxes in Modern Furniture Forked:**
-
-![Hitboxes in Modern Furniture Forked](https://raw.githubusercontent.com/RinkyDinkyNooble/modern-furniture-fixed/main/curseforge/images/After-Hitbox.png)
-
-## Settings
-
-*   `serverconfig/mdm-server.toml` (per world): `breakWholePiece` (breaking a part breaks the whole piece, default on) and `storageRows` (the storage size of each piece, 1 to 6 rows of 9 slots).
-*   `config/mdm-client.toml`: `furnitureSounds` (storage open and close sounds, default on).
-
-## Reason For Existing
-
-MDM's furniture looks good, but its hitboxes, storage screens and some models are broken for the 26.9 version. This mod fixes them for modpacks that use it. 
-
-### Credit
-
-MDM is made by opaleq ([cookiecraftmods.com](https://cookiecraftmods.com/)). The changes are 0BSD; MDM's own code and assets are ARR. <span style="color:#2dc26b">Permission has been granted to release this mod from the original author.</span> You can find the statement at the bottom of the description of the [official mod](https://www.curseforge.com/minecraft/mc-mods/m-d-m).
+<div style="background-color:#1d1611;border:1px solid #43342a;color:#f1ebe4"><p style="background-color:#8a4b1f;color:#f1ebe4;font-size:13px"><strong>02 // WHAT CHANGES</strong></p><p style="color:#f1ebe4"><span style="color:#f0b97d"><strong>Hitboxes follow the furniture.</strong></span> Aim at the plate, not at the block of air around it.</p><p style="color:#f1ebe4"><span style="color:#f0b97d"><strong>Big pieces fill their space.</strong></span> Beds, wardrobes and desks are solid from end to end and no longer poke through walls.</p><p style="color:#f1ebe4"><span style="color:#f0b97d"><strong>Storage opens as a chest.</strong></span> 108 pieces, with your sorting buttons and a size you can set for each.</p><p style="color:#f1ebe4"><span style="color:#f0b97d"><strong>Shaders know the materials.</strong></span> Taps shine, glass reflects and bulbs glow, with shader packs that support LabPBR.</p><p style="color:#f1ebe4"><span style="color:#f0b97d"><strong>Add your own furniture.</strong></span> A model and a small file make a new piece, hitbox and storage included. <a style="color:#f0b97d" href="https://github.com/RinkyDinkyNooble/modern-furniture-fixed/blob/main/docs/PACKS.md" rel="nofollow">The guide</a> and <a style="color:#f0b97d" href="https://github.com/RinkyDinkyNooble/modern-furniture-fixed/blob/main/FIXES.md" rel="nofollow">every change</a> are on GitHub.</p></div>

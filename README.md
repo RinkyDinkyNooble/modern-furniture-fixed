@@ -1,10 +1,10 @@
 # Modern Furniture Forked [MFF] (Unofficial)
 
-**This mod is not maintained.**
+**Credit:** [MDM (Modern Decorations Mod)](https://www.curseforge.com/minecraft/mc-mods/m-d-m) is made by opaleq ([cookiecraftmods.com](https://cookiecraftmods.com/)). This is a fork of MDM 26.9, released with the original author's permission; the statement is at the bottom of the official mod's description.
 
-**A replacement for [MDM](https://www.curseforge.com/minecraft/mc-mods/m-d-m): remove MDM, then add this mod.** Worlds made with MDM keep working. **The original mod is maintained and recommended over this fork.**
+A replacement for MDM on Minecraft 1.20.1 and Forge 47: **remove MDM, then add this mod**, on both the client and the server. It keeps MDM's mod id and every block id, so worlds and buildings made with MDM load with it.
 
-A forked version of MDM (Modern Decorations Mod) 26.9 by opaleq, for Minecraft 1.20.1 and Forge 47. It keeps MDM's mod id and every block id, so worlds and buildings made with MDM load with it.
+![The hitbox of a plate in MDM and in Modern Furniture Forked](curseforge/images/hitboxes.png)
 
 - **Hitboxes that follow the furniture**, for every block. No more full-cube couches or hitboxes beside the model.
 - **Furniture larger than one block is split into one block per space it fills**, so it collides, lights and hides correctly instead of poking through walls. Placing it places every part, and breaking any part breaks the whole piece and drops one item.
@@ -12,33 +12,43 @@ A forked version of MDM (Modern Decorations Mod) 26.9 by opaleq, for Minecraft 1
 - **Repaired models**, such as the pouf that drew as a purple and black cube and desk cabinets whose doors faced the side.
 - **Goes where you put it**: lamps hang from ceilings, pictures face away from walls, and large pieces shift until they fit.
 - **Materials for shaders**: metal shines, glass reflects and bulbs glow, part by part, with shader packs that read LabPBR maps.
-- **Your own furniture**: a model and a small file in the `furniture_packs` folder make a piece. [docs/PACKS.md](docs/PACKS.md) is the guide, [examples/example_furniture](examples/example_furniture) a pack to copy from.
+- **Your own furniture**, from files: see [below](#your-own-furniture).
 - **Mines faster with an axe or a pickaxe.**
-- The boots, shoe racks and electric guitars are removed.
+- The boots, shoe racks and electric guitars are removed, and five pieces no longer have storage: items in them in an existing world are lost ([which](FIXES.md#storage)).
 
-The full list, block by block, is in [FIXES.md](FIXES.md).
+Furniture placed before installing MFF keeps its old look until it is broken and placed again. The full list, block by block, is in [FIXES.md](FIXES.md); the versions are in the [changelog](curseforge/changelog.md).
 
-![All the furniture](curseforge/images/all_furniture.png)
+![The furniture](curseforge/images/close_up_all_furniture.png)
 
-| MDM | Modern Furniture Forked |
-|---|---|
-| ![Hitboxes in MDM](curseforge/images/Before-Hitbox.png) | ![Hitboxes in Modern Furniture Forked](curseforge/images/After-Hitbox.png) |
+## Your Own Furniture
 
-- Needed on both the client and the server.
-- Furniture placed before installing MFF keeps its old look until it is broken and placed again.
+A **furniture pack** is a folder or a zip in the game's `furniture_packs` folder, beside `mods`. A model and a small file make a piece:
+
+```
+furniture_packs/my_furniture/
+  data/mypack/furniture/cupboard.json         what it does
+  assets/mypack/models/block/cupboard.json    its model, from Blockbench
+  assets/mypack/textures/block/...            its textures
+```
+
+```json
+{
+  "name": "Oak Cupboard",
+  "storage": { "rows": 3 },
+  "materials": { "handles": "chrome" }
+}
+```
+
+Every field is optional: `{}` is a whole piece of furniture. The mod makes the rest from the model, from the hitbox and the split into blocks to the item and the loot table. Pieces can also go on walls and ceilings, join with their neighbours, give light, have sounds of their own and show an open model, and a pack can change the mod's own furniture.
+
+- [docs/PACKS.md](docs/PACKS.md) is the guide, with every field.
+- [examples/example_furniture](examples/example_furniture) is a small pack to copy from.
+- A server and its players need the same packs.
 
 ## Settings
 
 - `serverconfig/mdm-server.toml` (per world): `breakWholePiece` (breaking a part breaks the whole piece, default on) and `storageRows` (the storage size of each piece, 1 to 6 rows of 9 slots).
 - `config/mdm-client.toml`: `furnitureSounds` (storage open and close sounds, default on) and `shaderMaterials` (materials for shader packs, default on; they cost video memory while a shader pack is on).
-
-## Reason For Existing
-
-MDM's furniture looks good, but its hitboxes, storage screens and some models are broken in version 26.9. This mod fixes them for modpacks that use it.
-
-### Credit
-
-MDM is made by opaleq ([cookiecraftmods.com](https://cookiecraftmods.com/)). The original author has given permission to release this mod; the statement is at the bottom of the description of the [official mod](https://www.curseforge.com/minecraft/mc-mods/m-d-m).
 
 ## How It Works
 
